@@ -1,0 +1,89 @@
+{
+  "name": "brainrot-pet-tracker",
+  "version": "1.0.0",
+  "description": "Backend API for tracking rare pets in Roblox",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+```
+
+---
+
+## What Went Wrong:
+
+Your `package.json` looks like this (WRONG):
+```
+...
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+```
+
+## 3. .gitignore...  ← THIS IS THE PROBLEM!
+```
+
+You included the README markdown text inside the JSON file!
+
+---
+
+## Steps to Fix:
+
+1. **Delete your current `package.json`**
+2. **Create a NEW file called `package.json`**
+3. **Paste ONLY the JSON above** (nothing else)
+4. **Commit and push to GitHub**
+5. **Redeploy on Render**
+
+---
+
+## Your GitHub Repo Should Have:
+```
+your-repo/
+├── server.js          ← Your server code
+├── package.json       ← ONLY the JSON (no markdown)
+└── .gitignore         ← Optional (separate file)
+```
+
+---
+
+## Quick Fix Command (if using terminal):
+```bash
+# Create clean package.json
+cat > package.json << 'EOF'
+{
+  "name": "brainrot-pet-tracker",
+  "version": "1.0.0",
+  "description": "Backend API for tracking rare pets in Roblox",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+EOF
+
+# Commit and push
+git add package.json
+git commit -m "Fix package.json"
+git push
+```
+
+Then **manually redeploy** on Render! 🚀
